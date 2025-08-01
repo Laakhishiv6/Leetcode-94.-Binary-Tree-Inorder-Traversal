@@ -17,6 +17,22 @@ It is a Type of tree traversal technique which searches for the root's left , fo
 5. Then append the root value.
 6. After this again recursively call the inorder function which loops through the root's right value.
 7. Return the result.
+# Code
+class Solution:
+
+    def inorderTraversal(self, root: Optional[TreeNode]) -> List[int]:
+        res = []
+
+        def inorder(node):
+            if root is None:
+                return None
+            inorder(root.left)
+            res.append(root.val)
+            inorder(root.right)
+
+        inorder(root)
+        return res
+
 # Complexity
 Time Complexity
 
